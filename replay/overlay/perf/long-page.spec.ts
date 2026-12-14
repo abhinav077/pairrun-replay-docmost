@@ -14,7 +14,13 @@ test('long-page', async ({ page }) => {
     await page.goto(href);
     // docmost adds a link to each heading, so match the heading's text, not its exact name.
     const editor = page.locator('.ProseMirror').first();
-    await expect(editor.locator('h2').filter({ hasText: 'Section 2' }).first()).toBeVisible();
+    try {
+      await expect(editor.locator('h2').filter({ hasText: 'Section 2' }).first()).toBeVisible();
+    } catch (error) {
+      const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600);
+      const html = (await page.locator('.ProseMirror').first().innerHTML().catch(() => 'none')).slice(0, 600);
+      throw new Error(`DIAG url=${page.url()} body=${text} pm=${html}`);
+    }
     await expect(editor.locator('h2').filter({ hasText: 'Section 40' })).toBeAttached();
   });
 });
