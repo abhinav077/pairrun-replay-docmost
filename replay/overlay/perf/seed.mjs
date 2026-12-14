@@ -136,7 +136,7 @@ const sql = postgres(process.env.DATABASE_URL, { max: 1, onnotice: () => {} });
 const rows = created.map((id, i) => ({ id, slug: `rp${String(i + 1).padStart(8, '0')}` }));
 await sql`
   UPDATE pages SET slug_id = fixed.slug
-  FROM jsonb_to_recordset(${JSON.stringify(rows)}::jsonb) AS fixed(id uuid, slug varchar)
+  FROM jsonb_to_recordset(${JSON.stringify(rows)}::text::jsonb) AS fixed(id uuid, slug varchar)
   WHERE pages.id = fixed.id`;
 await sql.end();
 
