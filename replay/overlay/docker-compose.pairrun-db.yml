@@ -7,6 +7,8 @@ services:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
       POSTGRES_DB: app
+      # No password check: opening a connection stays cheap (perf/start.sh closes idle ones).
+      POSTGRES_HOST_AUTH_METHOD: trust
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U app -d app']
       interval: 2s

@@ -24,5 +24,12 @@ export REDIS_URL="redis://$redis_ip:6379"
 export STORAGE_DRIVER=local
 export DISABLE_TELEMETRY=true
 export NODE_ENV=production
+# pairrun drops and recreates the database between runs (WITH FORCE) while the
+# app is frozen. postgres.js can hang on a pooled connection that was killed
+# that way, so idle connections are closed after half a second (postgres.js
+# reads PGIDLE_TIMEOUT): by the time pairrun freezes the app after a run, the
+# pool is empty and the next run opens fresh connections.
+export PGIDLE_TIMEOUT=0.5
+export NODE_OPTIONS="--require $PWD/perf/log-errors.cjs"
 cd apps/server
 exec node dist/main
