@@ -30,7 +30,6 @@ export NODE_ENV=production
 # reads PGIDLE_TIMEOUT): by the time pairrun freezes the app after a run, the
 # pool is empty and the next run opens fresh connections.
 export PGIDLE_TIMEOUT=0.5
-export LOG_HTTP=true
 export NODE_OPTIONS="--require $PWD/perf/log-errors.cjs"
 cd apps/server
 exec node dist/main

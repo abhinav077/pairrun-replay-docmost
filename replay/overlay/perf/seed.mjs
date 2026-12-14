@@ -133,10 +133,10 @@ for (let a = 1; a <= 30; a++) await add(archive, `Archived page ${a}`, shortMark
 // docmost's own database client (a server dependency).
 const postgres = createRequire(new URL('../apps/server/package.json', import.meta.url))('postgres');
 const sql = postgres(process.env.DATABASE_URL, { max: 1, onnotice: () => {} });
-const slugs = created.map((_, i) => `rp${String(i + 1).padStart(8, '0')}`);
+const rows = created.map((id, i) => ({ id, slug: `rp${String(i + 1).padStart(8, '0')}` }));
 await sql`
   UPDATE pages SET slug_id = fixed.slug
-  FROM unnest(${sql.array(created)}::uuid[], ${sql.array(slugs)}::varchar[]) AS fixed(id, slug)
+  FROM jsonb_to_recordset(${JSON.stringify(rows)}::jsonb) AS fixed(id uuid, slug varchar)
   WHERE pages.id = fixed.id`;
 await sql.end();
 
