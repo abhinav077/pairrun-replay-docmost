@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/abhinav077/pairrun/main/schema/pairrun.schema.json
+#
+# pairrun's settings: https://github.com/abhinav077/pairrun#readme
+#
+# Replay overlay for docmost: copied onto every replayed commit (see replay/README.md).
+#
+version: 1
+
+app:
+  # perf/pnpm.sh runs the pnpm version in package.json's packageManager (it changes over time).
+  build: bash perf/pnpm.sh install --frozen-lockfile && NX_DAEMON=false NX_NO_CLOUD=true bash perf/pnpm.sh build
+  # perf/start.sh finds this side's Redis, sets docmost's variables and runs the server on $PORT.
+  # The server serves the client too, and runs its migrations when it starts.
+  start: bash perf/start.sh
+  services: docker-compose.pairrun-db.yml # Postgres and Redis, one copy per side
+  ready: /api/health # polled until it answers 200 (checks Postgres and Redis)
+  # Creates the workspace and admin through the setup API, then 3 spaces and about 170 pages
+  # (fixed content, made in a fixed order), so both sides get the same data.
+  seed: node perf/seed.mjs
+  database:
+    service: db # Postgres: reset between runs, queries counted
+    url_env: DATABASE_URL # pairrun sets it to each side's database
+
+flows:
+  - perf/long-page.spec.ts
+  - perf/page-tree.spec.ts
+  - perf/search.spec.ts
+
+# Logs in once per side; every flow starts logged in.
+auth:
+  setup: perf/login.setup.ts
+
+# Warn-only (replay study).
+blocking: off
