@@ -11,3 +11,8 @@ How it works:
 - `.github/workflows/replay-doctor.yml`: checks the overlay on one commit with `pairrun doctor`.
 
 The upstream project's own workflows are removed from this branch and from every replayed commit, so none of them run here.
+
+Lessons from the umami pilot:
+
+- A window of 100 pull requests can span months, and old commits may need an older package manager, Node or Go. Pick versions per commit in a small wrapper script in the overlay (umami's `perf/pnpm.sh` reads `engines.pnpm`, then `packageManager`, else pnpm 10), and call tools by path rather than by package.json script name, since script names change too.
+- Check the overlay with the doctor on the oldest pair's base commit, not only the newest.
