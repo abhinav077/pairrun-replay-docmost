@@ -13,7 +13,7 @@ app:
   # The server serves the client too, and runs its migrations when it starts.
   start: bash perf/start.sh
   services: docker-compose.pairrun-db.yml # Postgres and Redis, one copy per side
-  ready: /api/health # polled until it answers 200 (checks Postgres and Redis)
+  ready: /api/health/live # polled until it answers 200 (no database or Redis call)
   # Creates the workspace and admin through the setup API, then 3 spaces and about 170 pages
   # (fixed content, made in a fixed order), so both sides get the same data.
   seed: node perf/seed.mjs
