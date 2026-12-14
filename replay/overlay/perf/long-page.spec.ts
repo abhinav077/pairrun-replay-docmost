@@ -12,15 +12,10 @@ test('long-page', async ({ page }) => {
   });
   await test.step('open long page', async () => {
     await page.goto(href);
-    // docmost adds a link to each heading, so match the heading's text, not its exact name.
-    const editor = page.locator('.ProseMirror').first();
-    try {
-      await expect(editor.locator('h2').filter({ hasText: 'Section 2' }).first()).toBeVisible();
-    } catch (error) {
-      const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600);
-      const html = (await page.locator('.ProseMirror').first().innerHTML().catch(() => 'none')).slice(0, 600);
-      throw new Error(`DIAG url=${page.url()} body=${text} pm=${html}`);
-    }
-    await expect(editor.locator('h2').filter({ hasText: 'Section 40' })).toBeAttached();
+    // The title is its own editor; the body's headings are h2s in the other one.
+    // docmost adds a link to each heading, so match the text, not the exact name.
+    const heading = (text: string) => page.locator('.ProseMirror h2').filter({ hasText: text });
+    await expect(heading('Section 1').first()).toBeVisible();
+    await expect(heading('Section 40')).toBeAttached();
   });
 });
