@@ -4,6 +4,7 @@
 // is generated from a fixed sequence and created in a fixed order, so both
 // sides get the same pages (docmost picks the IDs; the flows never use them).
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 
 export const EMAIL = 'admin@pairrun.test';
 export const PASSWORD = 'pairrun-replay-test';
@@ -85,10 +86,11 @@ async function page(spaceId, title, content, parentPageId) {
   return created.id;
 }
 
-let count = 0;
+const created = [];
 async function add(spaceId, title, content, parentPageId) {
-  count++;
-  return page(spaceId, title, content, parentPageId);
+  const id = await page(spaceId, title, content, parentPageId);
+  created.push(id);
+  return id;
 }
 
 // 1. Workspace and admin (the first-run setup page, through its API).
@@ -126,7 +128,19 @@ for (let n = 1; n <= 15; n++) await add(engineering, `Lighthouse note ${n}`, sho
 // 5. Archive: a flat list.
 for (let a = 1; a <= 30; a++) await add(archive, `Archived page ${a}`, shortMarkdown(2));
 
+// docmost gives each page a random slug (it's in the page's URL). Replace them
+// with fixed ones, in creation order, so both sides' URLs match. postgres is
+// docmost's own database client (a server dependency).
+const postgres = createRequire(new URL('../apps/server/package.json', import.meta.url))('postgres');
+const sql = postgres(process.env.DATABASE_URL, { max: 1, onnotice: () => {} });
+const slugs = created.map((_, i) => `rp${String(i + 1).padStart(8, '0')}`);
+await sql`
+  UPDATE pages SET slug_id = fixed.slug
+  FROM unnest(${sql.array(created)}::uuid[], ${sql.array(slugs)}::varchar[]) AS fixed(id, slug)
+  WHERE pages.id = fixed.id`;
+await sql.end();
+
 // Background jobs (page watchers) run on a queue: give them time to finish
 // before pairrun copies the database.
 await new Promise((resolve) => setTimeout(resolve, 5000));
-console.log(`seed: 3 spaces, ${count} pages`);
+console.log(`seed: 3 spaces, ${created.length} pages`);
