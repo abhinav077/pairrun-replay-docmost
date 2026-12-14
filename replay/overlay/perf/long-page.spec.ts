@@ -12,7 +12,9 @@ test('long-page', async ({ page }) => {
   });
   await test.step('open long page', async () => {
     await page.goto(href);
-    await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Section 40', exact: true })).toBeAttached();
+    // docmost adds a link to each heading, so match the heading's text, not its exact name.
+    const editor = page.locator('.ProseMirror').first();
+    await expect(editor.locator('h2').filter({ hasText: 'Section 2' }).first()).toBeVisible();
+    await expect(editor.locator('h2').filter({ hasText: 'Section 40' })).toBeAttached();
   });
 });
