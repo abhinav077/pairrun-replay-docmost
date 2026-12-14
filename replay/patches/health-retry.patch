@@ -1,0 +1,30 @@
+diff --git a/apps/server/src/integrations/health/postgres.health.ts b/apps/server/src/integrations/health/postgres.health.ts
+index b078d246..5e51508f 100644
+--- a/apps/server/src/integrations/health/postgres.health.ts
++++ b/apps/server/src/integrations/health/postgres.health.ts
+@@ -19,12 +19,19 @@ export class PostgresHealthIndicator {
+   async pingCheck(key: string): Promise<HealthIndicatorResult> {
+     const indicator = this.healthIndicatorService.check(key);
+ 
+-    try {
+-      await sql`SELECT 1=1`.execute(this.db);
+-      return indicator.up();
+-    } catch (e) {
+-      this.logger.error(JSON.stringify(e));
+-      return indicator.down(`${key} is not available`);
++    // pairrun replay: pairrun recreates the database between runs while the app is
++    // frozen, so pooled connections can be dead for one query; try a few times.
++    let error: unknown;
++    for (let attempt = 0; attempt < 5; attempt++) {
++      try {
++        await sql`SELECT 1=1`.execute(this.db);
++        return indicator.up();
++      } catch (e) {
++        error = e;
++        await new Promise((resolve) => setTimeout(resolve, 100));
++      }
+     }
++    this.logger.error(JSON.stringify(error));
++    return indicator.down(`${key} is not available`);
+   }
+ }
