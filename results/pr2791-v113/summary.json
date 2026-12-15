@@ -1,0 +1,15 @@
+{
+  "id": "pr2791-v113",
+  "pr": "2791",
+  "base": "c956adaa3272a9fe5899d185a16331ec9bcd65f6",
+  "merged": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "b": "080b924367bec99de924eda2d80cd76c213f2a19",
+  "p": "e10cefbba519ce17e6ae9212944cf5b8a05d9891",
+  "outcome": "error",
+  "exitCode": "3",
+  "mode": "full",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "run": "49584535336",
+  "attempt": "1",
+  "finished": "2026-12-15T17:23:14Z"
+}

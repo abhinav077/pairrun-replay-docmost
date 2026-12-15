@@ -1,0 +1,15 @@
+{
+  "id": "pr2826-v113",
+  "pr": "2826",
+  "base": "012902f0d3774600d5899886d92a5862317c53f7",
+  "merged": "1383350c6b224f86ef8a08f823ace0ddfc115a2d",
+  "b": "765d260cdad47e7befaa992bf2fc88d80c73473f",
+  "p": "beb04c09b8259e47ada31dc7c1baed4ec8117b87",
+  "outcome": "inconclusive",
+  "exitCode": "2",
+  "mode": "full",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "run": "49584535336",
+  "attempt": "1",
+  "finished": "2026-12-15T16:51:21Z"
+}
