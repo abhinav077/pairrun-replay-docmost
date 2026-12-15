@@ -1,6 +1,6 @@
-# Re-runs chosen lines of replay/pairs.tsv with pairrun 1.1.2, which recognises
+# Re-runs chosen lines of replay/pairs.tsv with pairrun 1.1.3, which recognises
 # more bundler hash names (Vite hashes holding - or _, Turbopack names with dots).
-# Results get the id suffix -v112, so the 1.1.0 results stay next to them.
+# Results get the id suffix -v113, so the 1.1.0 and 1.1.2 results stay next to them.
 #
 # Replays upstream pull requests with pairrun (pairrun M13, step 3). Each line of
 # replay/pairs.tsv is one pull request: its base commit and its merge commit,
@@ -9,7 +9,7 @@
 #
 # Nothing here talks to the upstream repository: results stay in this fork's
 # artifacts and on its `data` branch.
-name: replay re-run (1.1.2)
+name: replay re-run (1.1.3)
 on:
   workflow_dispatch:
     inputs:
@@ -54,7 +54,7 @@ jobs:
           set -euo pipefail
           matrix=$(jq -R -s -c --arg ids "$IDS" '($ids | split(" ") | map(select(length > 0))) as $want
             | split("\n") | map(select(length > 0) | split("\t") | select(.[0] as $i | $want | index($i)))
-            | map({id: (.[0] + "-v112"), pr: .[1], base: .[2], merged: .[3]})' replay/pairs.tsv)
+            | map({id: (.[0] + "-v113"), pr: .[1], base: .[2], merged: .[3]})' replay/pairs.tsv)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "$matrix" | jq -r '.[] | "\(.id) \(.base[0:9])..\(.merged[0:9])"'
 
@@ -88,14 +88,14 @@ jobs:
           echo "p=$p" >> "$GITHUB_OUTPUT"
           git diff --stat "$b" "$p" | tail -1
           lscpu | grep -E 'Model name|^CPU\(s\)' || true
-      # pairrun 1.1.2, pinned by commit (the v1.1.2 tag), installed from npm.
-      - uses: abhinav077/pairrun@2a67488e73ef1526051b1bd4d481e7168ac3e2c5 # v1.1.2
+      # pairrun 1.1.3, pinned by commit (the v1.1.3 tag), installed from npm.
+      - uses: abhinav077/pairrun@32df1cdda299fdfe913b93a77230517f8414ea59 # v1.1.3
         id: pairrun
         with:
           base: ${{ steps.commits.outputs.b }}
           pr: ${{ steps.commits.outputs.p }}
           mode: ${{ inputs.mode }}
-          pairrun-version: 1.1.2
+          pairrun-version: 1.1.3
           artifact-suffix: -${{ matrix.pair.id }}
           retention-days: 90
           cache: false
