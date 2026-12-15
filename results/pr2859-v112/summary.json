@@ -5,11 +5,11 @@
   "merged": "b1008701d2902a4189f411e274a337f600aee8fe",
   "b": "eb70bf3381bcb40b8ee7f0027cbace075e339494",
   "p": "21193119392ddc5a1030d9334f8aebffa2a55ec9",
-  "outcome": "error",
-  "exitCode": "3",
+  "outcome": "pass",
+  "exitCode": "0",
   "mode": "full",
-  "cpu": "AMD EPYC 9V45 96-Core Processor",
-  "run": "49488088670",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "run": "49542213176",
   "attempt": "1",
-  "finished": "2026-12-15T08:27:09Z"
+  "finished": "2026-12-15T12:51:06Z"
 }

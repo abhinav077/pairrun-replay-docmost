@@ -5,11 +5,11 @@
   "merged": "1d0722e0e7ac52c8c17c434b7f8f69458c2c1c23",
   "b": "61e41265d22d8f700dc58cac7f6eafb4d7c45893",
   "p": "c54a20eecfcfcad8dea19114b3d23ee25a7e6065",
-  "outcome": "error",
-  "exitCode": "3",
+  "outcome": "inconclusive",
+  "exitCode": "2",
   "mode": "full",
   "cpu": "Intel(R) Xeon(R) 6975P-C",
-  "run": "49488088670",
+  "run": "49542213176",
   "attempt": "1",
-  "finished": "2026-12-15T09:26:46Z"
+  "finished": "2026-12-15T12:51:07Z"
 }
