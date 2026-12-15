@@ -1,0 +1,15 @@
+{
+  "id": "pr2886-v112",
+  "pr": "2886",
+  "base": "7f11aa52a1ff1c5a9ad4d6f5d1acd57db7e69a33",
+  "merged": "97ec23b5dd1e69d6fa020434751dbfab8ed33e30",
+  "b": "de4a8609e67aff57bd8cceb8b44b4faff9e93d25",
+  "p": "4cee8539d47088916367f077a125619aa273f22b",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T08:01:11Z"
+}

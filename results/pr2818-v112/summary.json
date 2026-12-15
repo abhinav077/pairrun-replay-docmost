@@ -1,0 +1,15 @@
+{
+  "id": "pr2818-v112",
+  "pr": "2818",
+  "base": "1a119ed9fdf54357b3f39bb7b8cab6cba92a5c87",
+  "merged": "c0b95265782d24ece1aa692118e49f9c85e49f30",
+  "b": "053e6df1abf11acc422a3d83489ddab687534cd8",
+  "p": "9f8aee59f4fa07b3f5dcf74d9c5e7d338243e1be",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T09:56:03Z"
+}

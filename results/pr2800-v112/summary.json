@@ -1,0 +1,15 @@
+{
+  "id": "pr2800-v112",
+  "pr": "2800",
+  "base": "c9701975b357c7239e1700dd65e42a689765eb95",
+  "merged": "cb9972d842fb1a3788bafc18848242b4d511a04d",
+  "b": "f3e0ec10b50ab8144e0e89944990b36e69602cdf",
+  "p": "43a40083c20c52dc3555940b9e82988ce79cab7e",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T10:44:58Z"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pr2828-v112",
+  "pr": "2828",
+  "base": "fbec3c35fbe2705a9c9dcc563f945240404dd043",
+  "merged": "c84edebee4ef3792e1fa9c840bacdea19abb92b3",
+  "b": "e809c47111acd5d7be32a36c8a238e7c677433e1",
+  "p": "7841e0b449a9cc01619131663a4960a51094e16b",
+  "outcome": "regression",
+  "exitCode": "1",
+  "mode": "full",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T09:43:58Z"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pr2799-v112",
+  "pr": "2799",
+  "base": "ef6dca06e1023d32e7d9e3fb49ea343ad73ce5e0",
+  "merged": "c9701975b357c7239e1700dd65e42a689765eb95",
+  "b": "1302c308abce6d725b044dd39261627beecf0561",
+  "p": "f7d407e8a63c716f4a4410b98e3ed1cf0e432e0e",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T10:51:25Z"
+}

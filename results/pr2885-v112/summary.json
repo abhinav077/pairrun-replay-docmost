@@ -1,0 +1,15 @@
+{
+  "id": "pr2885-v112",
+  "pr": "2885",
+  "base": "ea9e4b49918596c21ab1e181c5c2ff13cd993a24",
+  "merged": "7f11aa52a1ff1c5a9ad4d6f5d1acd57db7e69a33",
+  "b": "7173ad02ad254accdb456481884ad97451410da3",
+  "p": "5fa0241664fcd0b7fd017506915831af6c955e9d",
+  "outcome": "inconclusive",
+  "exitCode": "2",
+  "mode": "full",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T08:08:11Z"
+}

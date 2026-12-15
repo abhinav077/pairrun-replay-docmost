@@ -1,0 +1,15 @@
+{
+  "id": "pr2841-v112",
+  "pr": "2841",
+  "base": "41c48b50c52d2a4690551c96efb75c1f8db92a85",
+  "merged": "857eca05fb60a8fdb5f5629d30a2b3413104a8dc",
+  "b": "39d053795194730aae998b4978cc11788a08fc4a",
+  "p": "1d3c53b2576c88ffe8726eaf1303eec6073d21d7",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "run": "49488088670",
+  "attempt": "1",
+  "finished": "2026-12-15T09:16:24Z"
+}
